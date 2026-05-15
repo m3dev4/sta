@@ -122,3 +122,5 @@ LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/compte/login/"
 LOGIN_URL = "/compte/login/"
 
+
+

@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html lang="fr">
+<html lang="fr" >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +19,7 @@
         rel="stylesheet"
         type="text/css"
       />
+      <link rel="stylesheet" href="{% static 'css/style.css' %}" />
     </head>
   </head>
   <body class="w-full h-full">
@@ -112,7 +113,41 @@
                 >
               </button>
             </li>
+
+            <div class="py-25">
+              <div class="flex flex-col items-center">
+                <div class="flex items-center gap-1">
+                  <div class="h-0.5 w-9 bg-gray-700"></div>
+                  <h3>Thème</h3>
+                  <div class="h-0.5 w-9 bg-gray-700"></div>
+                </div>
+                <div class="py-3">
+                  <select
+                    class="select select-bordered w-full"
+                    id="theme-select"
+                  >
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="cupcake">Cupcake</option>
+                    <option value="synthwave">Synthwave</option>
+                    <option value="dracula">Dracula</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="bumblebee">bumblebee</option>
+                    <option value="emerald">emerald</option>
+                    <option value="corporate">corporate</option>
+                    <option value="retro">retro</option>
+                    <option value="valentine">valentine</option>
+                    <option value="halloween">halloween</option>
+                    <option value="garden">garden</option>
+                    <option value="forest">forest</option>
+                    <option value="lofi">lofi</option>
+                    <option value="business">business</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </ul>
+
           <div class="w-full">
             <form action="{% url 'logout' %}" method="post">
               {% csrf_token %}
@@ -131,4 +166,29 @@
     </div>
     {% endif %}
   </body>
+
+  <script>
+    const select = document.getElementById("theme-select");
+
+    // récupérer le thème sauvegardé
+    const savedTheme = localStorage.getItem("theme") || "light";
+
+    // appliquer le thème
+    document.documentElement.setAttribute(
+      "data-theme",
+      savedTheme
+    );
+    select.value = savedTheme;
+
+    select.addEventListener("change", (e) => {
+      const theme = e.target.value;
+
+      document.documentElement.setAttribute(
+        "data-theme",
+        theme
+      );
+      localStorage.setItem("theme", theme);
+    });
+  </script>
+
 </html>
