@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer un journal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen w-full bg-base-100 px-4 py-8">
+  <div class="mx-auto flex w-full max-w-7xl justify-center">
+    
+    <div class="w-full max-w-xl">
+      
+      <!-- Header -->
+      <div class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-base-content">
+          Créer un journal
+        </h1>
+        <p class="mt-2 text-sm text-gray-500">
+          Partage ton expérience, tes avancées ou tes blocages du jour.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form 
+        method="post" 
+        enctype="multipart/form-data"
+        class="rounded-2xl border border-base-200 bg-base-100 p-6 shadow-sm"
+      >
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div class="mb-5">
+          <label for="title" class="mb-2 block text-sm font-semibold text-gray-700">
+            Titre
+          </label>
+          <input
+            type="text"
+            name="title"
+            id="title"
+            placeholder="Ex : Problème résolu sur Django"
+            required
+            class="input input-bordered w-full"
+          />
+        </div>
+
+        <!-- Content -->
+        <div class="mb-5">
+          <label for="content" class="mb-2 block text-sm font-semibold text-gray-700">
+            Contenu
+          </label>
+          <textarea
+            name="content"
+            id="content"
+            placeholder="Décris ce que tu as fait aujourd’hui..."
+            required
+            class="textarea textarea-bordered min-h-40 w-full"
+          ></textarea>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-6">
+          <label for="category" class="mb-2 block text-sm font-semibold text-gray-700">
+            Catégorie
+          </label>
+          <select
+            name="category"
+            id="category"
+            required
+            class="select select-bordered w-full"
+          >
+            <option value="">Sélectionnez une catégorie</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}">
+                {{ category.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Image -->
+        <div class="mb-6">
+          <label for="image" class="mb-2 block text-sm font-semibold text-gray-700">
+            Image (Optionnel)
+          </label>
+          <input
+            type="file"
+            name="image"
+            id="image"
+            accept="image/*"
+            class="file-input file-input-bordered w-full"
+          />
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary w-full">
+          Créer le journal
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

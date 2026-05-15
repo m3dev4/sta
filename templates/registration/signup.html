@@ -1,0 +1,139 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <main class="min-h-screen w-full overflow-hidden">
+      <div class="flex items-center space-between w-full h-screen">
+        <!-- Connection Container -->
+        <div class="w-1/2 bg-white/50 h-full">
+          <div class="flex flex-col items-center justify-center h-full">
+            <div class="container mx-auto">
+              <div class="flex items-center justify-center flex-col space-y-2">
+                <h1 class="text-5xl font-bold text-stone-800">
+                  Créer un compte
+                </h1>
+                <p class="text-stone-800 font-semibold text-lg">
+                  Inscrivez-vous pour commencer
+                </p>
+              </div>
+              <!-- Signup Form -->
+              <form
+                action="{% url 'signup' %}"
+                method="post"
+                class="space-y-2 px-10 md:px-20 mt-4"
+              >
+                {% csrf_token %}
+                <div class="flex items-center justify-center flex-col px-2">
+                  <div class="flex flex-col w-full space-y-2 py-2">
+                    <label
+                      for="id_username"
+                      class="text-gray-400 text-sm font-medium"
+                      >Nom d'utilisateur</label
+                    >
+                    <input
+                      type="text"
+                      name="username"
+                      value="{{ form.username.value|default_if_none:'' }}"
+                      placeholder="@username"
+                      class="border border-gray-400 rounded-md px-2 py-2 w-full"
+                      required
+                    />
+                    {% if form.username.errors %}
+                    <div class="text-red-500 text-xs">
+                      {{ form.username.errors.0 }}
+                    </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="flex flex-col w-full space-y-2 py-2">
+                    <label
+                      for="id_password1"
+                      class="text-gray-400 text-sm font-medium"
+                      >Mot de passe</label
+                    >
+                    <input
+                      type="password"
+                      name="password1"
+                      placeholder="***************"
+                      class="border border-gray-400 rounded-md px-2 py-2 w-full"
+                      required
+                    />
+                    {% if form.password1.errors %}
+                    <div class="text-red-500 text-xs">
+                      {{ form.password1.errors.0 }}
+                    </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="flex flex-col w-full space-y-2 py-2">
+                    <label
+                      for="id_password2"
+                      class="text-gray-400 text-sm font-medium"
+                      >Confirmation du mot de passe</label
+                    >
+                    <input
+                      type="password"
+                      name="password2"
+                      placeholder="***************"
+                      class="border border-gray-400 rounded-md px-2 py-2 w-full"
+                      required
+                    />
+                    {% if form.password2.errors %}
+                    <div class="text-red-500 text-xs">
+                      {{ form.password2.errors.0 }}
+                    </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="flex justify-end items-center w-full">
+                    <p class="text-gray-400 text-sm font-medium">
+                      Déjà un compte ?
+                      <a
+                        href="{% url 'login' %}"
+                        class="text-blue-500 hover:text-blue-600 transition-colors cursor-pointer"
+                        >Connectez-vous</a
+                      >
+                    </p>
+                  </div>
+
+                  <input type="hidden" name="next" value="{{ next }}" />
+
+                  <div class="py-7 w-full flex items-center justify-center">
+                    <button type="submit" class="btn btn-primary w-full">
+                      S'inscrire
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- illustration Image -->
+        <div class="w-1/2 h-full">
+          <img
+            src="{% static 'media/img/illus.png' %}"
+            alt="Illustration de connexion"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

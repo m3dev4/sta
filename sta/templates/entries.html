@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Journaux{% endblock %}
+
+{% block content %}
+<div class="min-h-screen w-full bg-base-100 px-4 py-6">
+  <div class="mx-auto w-full max-w-7xl">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-10 bg-base-100 py-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-base-content">
+        Les journaux
+      </h1>
+      <p class="mt-2 text-base md:text-lg text-gray-600">
+        Explore les journaux des autres utilisateurs
+      </p>
+    </header>
+
+    <!-- Entries -->
+    {% if entries %}
+      <section class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for entry in entries %}
+          <article class="card bg-base-100 shadow-sm border border-base-200 overflow-hidden">
+
+            {% if entry.image %}
+              <figure>
+                <img 
+                  src="{{ entry.image.url }}" 
+                  alt="{{ entry.title }}"
+                  class="h-48 w-full object-cover"
+                />
+              </figure>
+            {% else %}
+              <div class="flex h-48 w-full items-center justify-center bg-base-200 text-gray-500">
+                Aucune image disponible
+              </div>
+            {% endif %}
+
+            <div class="card-body relative">
+              {% if entry.category %}
+                <div class="absolute right-4 top-4">
+                  <span class="badge badge-secondary">
+                    {{ entry.category.name }}
+                  </span>
+                </div>
+              {% endif %}
+
+              <h2 class="card-title pr-24">
+                {{ entry.title }}
+              </h2>
+
+              <p class="text-sm text-gray-600">
+                {{ entry.content|truncatewords:20 }}
+              </p>
+
+              <div class="card-actions mt-4">
+                <a href="{% url 'other_detail' entry.pk %}" class="btn btn-primary w-full">
+                  Voir le journal
+                </a>
+              </div>
+            </div>
+
+          </article>
+        {% endfor %}
+      </section>
+
+      <!-- Pagination -->
+      {% if is_paginated %}
+        <nav class="mt-8 flex items-center justify-center gap-2">
+          
+          {% if page_obj.has_previous %}
+            <a href="?page=1" class="btn btn-sm btn-outline">
+              Première
+            </a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-outline">
+              Précédente
+            </a>
+          {% endif %}
+
+          <span class="px-4 text-sm text-gray-600">
+            Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+          </span>
+
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-sm btn-outline">
+              Suivante
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-sm btn-outline">
+              Dernière
+            </a>
+          {% endif %}
+
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="mt-10 rounded-lg border border-base-200 bg-base-100 p-8 text-center shadow-sm">
+        <p class="text-gray-500">
+          Aucun journal trouvé.
+        </p>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen w-full bg-base-100 px-4 py-6">
+  <div class="mx-auto w-full max-w-5xl">
+
+    <!-- Bouton retour -->
+    <a href="{% url 'entries' %}" class="btn btn-outline mb-6">
+      Retour
+    </a>
+
+    <!-- Journal -->
+    <article class="card overflow-hidden rounded-2xl border border-base-200 bg-base-100 shadow-sm">
+      
+      {% if entry.image %}
+        <figure>
+          <img
+            src="{{ entry.image.url }}"
+            alt="{{ entry.title }}"
+            class="h-72 w-full object-cover md:h-96"
+          />
+        </figure>
+      {% else %}
+        <div class="flex h-72 w-full items-center justify-center bg-base-200 text-gray-500 md:h-96">
+          Aucune image disponible
+        </div>
+      {% endif %}
+
+      <div class="card-body">
+
+        <!-- Catégorie -->
+        {% if entry.category %}
+          <div>
+            <span class="badge badge-secondary">
+              {{ entry.category.name }}
+            </span>
+          </div>
+        {% endif %}
+
+        <!-- Titre -->
+        <h1 class="mt-2 text-2xl font-bold text-base-content md:text-3xl">
+          {{ entry.title }}
+        </h1>
+
+        <!-- Date -->
+        <p class="text-sm text-gray-500">
+          Publié le {{ entry.created_at|date:"d M Y" }}
+        </p>
+
+        <!-- Contenu -->
+        <div class="prose mt-6 max-w-none text-gray-600">
+          <p class="whitespace-pre-line">
+            {{ entry.content }}
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-6 flex flex-col gap-3 border-t border-base-200 pt-5 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="my_modal_1.showModal()"
+          >
+            Mettre à jour
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-error"
+            onclick="my_modal_2.showModal()"
+          >
+            Supprimer
+          </button>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- Modal Update -->
+<dialog id="my_modal_1" class="modal">
+  <div class="modal-box">
+    <h2 class="mb-4 text-lg font-bold">
+      Mettre à jour le journal
+    </h2>
+
+    <form action="{% url 'entry_detail_update' entry.pk %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-control w-full">
+        <label for="title" class="label">
+          <span class="label-text">Titre</span>
+        </label>
+
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="{{ entry.title }}"
+          required
+          class="input input-bordered w-full"
+        />
+      </div>
+
+      <div class="form-control mt-4 w-full">
+        <label for="content" class="label">
+          <span class="label-text">Contenu</span>
+        </label>
+
+        <textarea
+          id="content"
+          name="content"
+          required
+          class="textarea textarea-bordered min-h-40 w-full"
+        >{{ entry.content }}</textarea>
+      </div>
+
+      <div class="form-control mt-4 w-full">
+        <label for="image_update" class="label">
+          <span class="label-text">Nouvelle image (Optionnel)</span>
+        </label>
+        <input
+          type="file"
+          id="image_update"
+          name="image"
+          accept="image/*"
+          class="file-input file-input-bordered w-full"
+        />
+        {% if entry.image %}
+          <p class="mt-2 text-xs text-gray-500">Image actuelle : {{ entry.image.name|truncatechars:30 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="modal-action">
+        <button
+          class="btn"
+          type="button"
+          onclick="my_modal_1.close()"
+        >
+          Fermer
+        </button>
+
+        <button class="btn btn-primary" type="submit">
+          Mettre à jour
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button>Fermer</button>
+  </form>
+</dialog>
+
+<!-- Modal Delete -->
+<dialog id="my_modal_2" class="modal">
+  <div class="modal-box">
+    <h2 class="text-lg font-bold text-error">
+      Confirmer la suppression
+    </h2>
+
+    <p class="py-4 text-sm text-gray-600">
+      Êtes-vous sûr de vouloir supprimer
+      <strong>“{{ entry.title }}”</strong> ?
+      Cette action est irréversible.
+    </p>
+
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn">
+          Annuler
+        </button>
+      </form>
+
+      <form action="{% url 'entry_detail_delete' entry.pk %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-error" type="submit">
+          Oui, supprimer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button>Fermer</button>
+  </form>
+</dialog>
+{% endblock %}

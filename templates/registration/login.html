@@ -1,0 +1,121 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <main class="min-h-screen w-full overflow-hidden">
+      <div class="flex items-center space-between w-full h-screen">
+        <!-- Connection Container -->
+        <div class="w-1/2 bg-white/50 h-full">
+          <div class="flex flex-col items-center justify-center h-full">
+            <div class="container mx-auto">
+              <div class="flex items-center justify-center flex-col space-y-2">
+                <h1 class="text-5xl font-bold text-stone-800">
+                  Ravis de vous revoir !
+                </h1>
+                <p class="text-stone-800 font-semibold text-lg">
+                  Connectez vous pour continuer
+                </p>
+              </div>
+              <!-- Login Form -->
+              <form
+                action="{% url 'login' %}"
+                method="post"
+                class="space-y-2 px-10 md:px-20"
+              >
+                {% csrf_token %}
+                <div class="flex items-center justify-center flex-col px-2">
+                  {% if form.errors %}
+                  <div
+                    class="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4"
+                    role="alert"
+                  >
+                    <span class="block sm:inline"
+                      >Nom d'utilisateur ou mot de passe incorrect.</span
+                    >
+                  </div>
+                  {% endif %}
+
+                  <div class="flex flex-col w-full space-y-2 py-2">
+                    <label
+                      for="username"
+                      class="text-gray-400 text-sm font-medium"
+                      >Nom d'utilisateur</label
+                    >
+                    <input
+                      type="text"
+                      name="username"
+                      id="username"
+                      value="{{ form.username.value|default_if_none:'' }}"
+                      placeholder="@username"
+                      class="border border-gray-400 rounded-md px-2 py-2 w-full"
+                      required
+                    />
+                  </div>
+                  <div class="flex flex-col w-full space-y-2 py-2">
+                    <label
+                      for="password"
+                      class="text-gray-400 text-sm font-medium"
+                      >Mot de passe</label
+                    >
+                    <input
+                      type="password"
+                      name="password"
+                      placeholder="***************"
+                      id="password"
+                      class="border border-gray-400 rounded-md px-2 py-2 w-full"
+                      required
+                    />
+                  </div>
+
+                  <div class="flex justify-end items-center w-full">
+                    <p class="text-gray-400 text-sm font-medium">
+                      Pas encore de compte ?
+                      <a
+                        href="{% url 'signup' %}"
+                        class="text-blue-500 hover:text-blue-600 transition-colors cursor-pointer"
+                        >Inscrivez-vous</a
+                      >
+                    </p>
+                  </div>
+
+                  <input type="hidden" name="next" value="{{ next }}" />
+
+                  <div class="py-7 w-full flex items-center justify-center">
+                    <button type="submit" class="btn btn-primary w-full">
+                      Se connecter
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- illustration Image -->
+        <div class="w-1/2 h-full">
+          <img
+            src="{% static 'media/img/illus.png' %}"
+            alt="Illustration de connexion"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

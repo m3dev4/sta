@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen w-full bg-base-100 px-4 py-6">
+  <div class="mx-auto w-full max-w-5xl">
+
+    <!-- Back button -->
+    <a href="{% url 'entries' %}" class="btn btn-outline mb-6">
+      Retour
+    </a>
+
+    <!-- Entry detail -->
+    <article class="card overflow-hidden rounded-2xl border border-base-200 bg-base-100 shadow-sm">
+      
+      {% if entry.image %}
+        <figure>
+          <img
+            src="{{ entry.image.url }}"
+            alt="{{ entry.title }}"
+            class="h-72 w-full object-cover md:h-96"
+          />
+        </figure>
+      {% else %}
+        <div class="flex h-72 w-full items-center justify-center bg-base-200 text-gray-500 md:h-96">
+          Aucune image disponible
+        </div>
+      {% endif %}
+
+      <div class="card-body">
+        
+        <!-- Category -->
+        {% if entry.category %}
+          <div>
+            <span class="badge badge-secondary">
+              {{ entry.category.name }}
+            </span>
+          </div>
+        {% endif %}
+
+        <!-- Title -->
+        <h1 class="mt-2 text-2xl font-bold text-base-content md:text-3xl">
+          {{ entry.title }}
+        </h1>
+
+        <!-- Meta -->
+        <div class="mt-3 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+          
+          <div class="flex items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              viewBox="0 0 1408 1472"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M704 128q-144 0-225 106t-81 271q-1 205 132 325q17 16 12 41l-23 48q-11 24-32.5 37.5T396 995q-3 1-126.5 41T138 1080q-84 35-110 73q-28 63-28 319h1408q0-256-28-319q-26-38-110-73q-8-4-131.5-44T1012 995q-69-25-90.5-38.5T889 919l-23-48q-5-25 12-41q133-120 132-325q0-165-81-271T704 128z"
+              />
+            </svg>
+            <span>{{ entry.author.username }}</span>
+          </div>
+
+          <span>
+            Publié le {{ entry.created_at|date:"d M Y" }}
+          </span>
+
+        </div>
+
+        <!-- Content -->
+        <div class="prose mt-6 max-w-none text-gray-600">
+          <p class="whitespace-pre-line">
+            {{ entry.content }}
+          </p>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>
+{% endblock %}
